@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Happy Birthday Thangam ❤️</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,8 +25,15 @@
       --purple: #8e44ad;
       --light-pink: #fff0f5;
       --text: #49313e;
-      --glass: rgba(255, 255, 255, 0.86);
-      --shadow: 0 16px 40px rgba(180, 60, 110, 0.14);
+      --glass: rgba(255, 255, 255, 0.88);
+      --shadow: 0 14px 36px rgba(180, 60, 110, 0.14);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -35,8 +42,7 @@
       background-size: 200% 200%;
       animation: bgShift 14s ease infinite;
       color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     @keyframes bgShift {
@@ -46,11 +52,11 @@
 
     .page {
       display: none;
-      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
-      padding: 44px 18px;
+      padding: calc(56px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -59,13 +65,13 @@
 
     .page.active {
       display: flex;
-      animation: pageEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes pageEnter {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.985);
+        transform: translateY(18px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -84,63 +90,63 @@
 
     .main-title {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 9vw, 5.6rem);
+      font-size: clamp(2.5rem, 9.5vw, 5.4rem);
       color: var(--dark-pink);
-      line-height: 1.18;
-      margin-bottom: 14px;
+      line-height: 1.15;
+      margin-bottom: 12px;
       text-shadow: 0 4px 18px rgba(232, 62, 112, 0.14);
     }
 
     .subtitle {
-      font-size: 1rem;
-      line-height: 1.8;
-      max-width: 600px;
-      margin: 0 auto 22px;
+      font-size: clamp(0.92rem, 3.6vw, 1.02rem);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 18px;
       color: #5e3f4f;
     }
 
     .page-number {
       position: absolute;
-      top: 20px;
-      right: 22px;
-      font-size: 0.78rem;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 16px;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #a77a91;
-      letter-spacing: 2.5px;
-      background: rgba(255, 255, 255, 0.72);
-      padding: 6px 12px;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 5px 11px;
       border-radius: 999px;
       backdrop-filter: blur(6px);
       z-index: 10;
     }
 
     .dark-page .page-number {
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .photo {
-      width: min(85vw, 350px);
-      height: 350px;
+      width: min(84vw, 340px);
+      height: min(84vw, 340px);
       object-fit: cover;
-      border-radius: 26px;
-      box-shadow: 0 14px 36px rgba(180, 60, 110, 0.22);
-      border: 7px solid #fff;
-      margin: 18px auto;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(180, 60, 110, 0.22);
+      border: 6px solid #fff;
+      margin: 14px auto;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
     }
 
     .photo:hover {
-      transform: translateY(-6px) scale(1.02) rotate(-0.8deg);
-      box-shadow: 0 20px 44px rgba(180, 60, 110, 0.28);
+      transform: translateY(-4px) scale(1.02);
     }
 
     button {
       font-family: 'Poppins', sans-serif;
       border: none;
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     button:active {
@@ -148,14 +154,14 @@
     }
 
     .primary-btn {
-      padding: 14px 32px;
+      padding: 13px 28px;
       border-radius: 50px;
       background: linear-gradient(135deg, #ff6b95, #d63384);
       color: #fff;
-      font-size: 1rem;
+      font-size: clamp(0.94rem, 3.6vw, 1rem);
       font-weight: 600;
       box-shadow: 0 10px 24px rgba(214, 51, 132, 0.28);
-      margin-top: 18px;
+      margin-top: 16px;
       position: relative;
       overflow: hidden;
     }
@@ -173,8 +179,8 @@
     }
 
     .primary-btn:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 14px 30px rgba(214, 51, 132, 0.38);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(214, 51, 132, 0.36);
     }
 
     .primary-btn:hover::after {
@@ -188,13 +194,12 @@
       color: var(--dark-pink);
       border: 2px solid var(--pink);
       font-weight: 600;
-      margin: 12px;
+      margin: 14px 8px 4px;
     }
 
     .secondary-btn:hover {
       background: var(--pink);
       color: #fff;
-      transform: translateY(-2px);
     }
 
     .heart {
@@ -212,19 +217,19 @@
         opacity: 0;
       }
       12% {
-        opacity: 0.72;
+        opacity: 0.7;
       }
       50% {
-        transform: translateY(-55vh) translateX(18px) rotate(180deg) scale(1.05);
+        transform: translateY(-55vh) translateX(14px) rotate(180deg) scale(1.05);
       }
       100% {
-        transform: translateY(-112vh) translateX(-16px) rotate(360deg) scale(0.9);
+        transform: translateY(-112vh) translateX(-14px) rotate(360deg) scale(0.9);
         opacity: 0;
       }
     }
 
     /* =========================================================
-       PAGE 0: CUPID ARROW INTRO (VIDEO 0:02 - 0:05)
+       PAGE 0 (01/09): CUPID ARROW INTRO
        ========================================================= */
     #page0 {
       background: radial-gradient(circle at 50% 42%, #fff8fa 0%, #f9eef2 55%, #f3e3ea 100%);
@@ -233,42 +238,41 @@
     }
 
     .cupid-stage {
-      width: min(94%, 560px);
-      min-height: 78vh;
+      width: min(96%, 520px);
+      min-height: calc(100dvh - 96px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 24px 12px 18px;
+      justify-content: space-evenly;
+      padding: 8px 8px 12px;
       position: relative;
       z-index: 2;
     }
 
     .cupid-heading {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-size: clamp(1.85rem, 6.8vw, 3rem);
       font-weight: 800;
       color: #c83349;
       line-height: 1.22;
       letter-spacing: -0.02em;
-      max-width: 460px;
-      margin-top: 10px;
+      max-width: 440px;
     }
 
     .target-zone {
       position: relative;
-      width: 240px;
-      height: 210px;
+      width: 200px;
+      height: 175px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 10px auto;
+      margin: 4px auto;
     }
 
     .target-glow {
       position: absolute;
-      width: 190px;
-      height: 190px;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 77, 109, 0.35) 0%, rgba(255, 77, 109, 0) 72%);
       animation: targetPulse 2.2s ease-in-out infinite;
@@ -280,9 +284,9 @@
     }
 
     .target-heart-svg {
-      width: 156px;
-      height: 156px;
-      filter: drop-shadow(0 18px 28px rgba(217, 45, 76, 0.35));
+      width: clamp(128px, 34vw, 154px);
+      height: clamp(128px, 34vw, 154px);
+      filter: drop-shadow(0 16px 26px rgba(217, 45, 76, 0.35));
       animation: heartFloat 2.6s ease-in-out infinite;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
@@ -307,8 +311,8 @@
 
     .bow-area {
       position: relative;
-      width: 260px;
-      height: 210px;
+      width: 250px;
+      height: 195px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -322,8 +326,8 @@
     }
 
     .bow-svg {
-      width: 210px;
-      height: 170px;
+      width: clamp(185px, 48vw, 210px);
+      height: clamp(148px, 38vw, 170px);
       overflow: visible;
       filter: drop-shadow(0 8px 14px rgba(180, 95, 45, 0.22));
     }
@@ -338,7 +342,7 @@
 
     .bow-hint {
       margin-top: 6px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: #8b6f78;
       animation: hintFade 1.8s ease-in-out infinite;
@@ -355,7 +359,7 @@
       background: rgba(200, 51, 73, 0.14);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .pull-meter-fill {
@@ -375,7 +379,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 18px;
       text-align: center;
       opacity: 0;
       pointer-events: none;
@@ -391,45 +395,41 @@
 
     .yay-line-1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-size: clamp(2.1rem, 8vw, 4rem);
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .yay-line-2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.8rem, 8.5vw, 5rem);
+      font-size: clamp(2.6rem, 9.5vw, 4.8rem);
       font-weight: 800;
       color: #ffd166;
       text-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .yay-sub {
       color: rgba(255, 255, 255, 0.92);
-      font-size: 1.05rem;
-      max-width: 440px;
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+      max-width: 420px;
       line-height: 1.7;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .yay-btn {
-      padding: 15px 36px;
+      padding: 14px 32px;
       border-radius: 50px;
       background: #ffffff;
       color: #d42a52;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
-    .yay-btn:hover {
-      transform: translateY(-3px) scale(1.04);
-    }
-
     /* =========================================================
-       PAGE 1 (2/9): CAKE FIRST. OBVIOUSLY. (VIDEO 0:08 - 0:11)
+       PAGE 1 (02/09): CAKE FIRST. OBVIOUSLY.
        ========================================================= */
     #page1 {
       background: radial-gradient(circle at 50% 42%, #2a1820 0%, #190e14 60%, #10090d 100%);
@@ -441,36 +441,35 @@
 
     .dark-heading {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-size: clamp(1.85rem, 6.8vw, 3rem);
       font-weight: 800;
       color: #fff6f8;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      line-height: 1.22;
     }
 
     .cake-stage {
-      width: min(94%, 440px);
-      height: 310px;
+      width: min(92%, 380px);
+      height: 280px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
       position: relative;
-      margin: 12px auto 18px;
-      padding-bottom: 16px;
+      margin: 10px auto 16px;
+      padding-bottom: 14px;
     }
 
     .cake-glow {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 107, 149, 0.28) 0%, rgba(255, 107, 149, 0) 70%);
-      bottom: 20px;
+      bottom: 18px;
       pointer-events: none;
     }
 
-    /* Candle */
     .candle-wrap {
       display: flex;
       flex-direction: column;
@@ -528,7 +527,7 @@
 
     .candle-stick {
       width: 12px;
-      height: 42px;
+      height: 40px;
       border-radius: 6px 6px 2px 2px;
       background: repeating-linear-gradient(
         -45deg,
@@ -540,7 +539,6 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
-    /* Cake Tiers */
     .cake-tier {
       position: relative;
       border-radius: 16px 16px 12px 12px;
@@ -558,32 +556,31 @@
     }
 
     .cake-tier.top-tier {
-      width: 118px;
-      height: 52px;
+      width: 112px;
+      height: 48px;
       z-index: 4;
       margin-bottom: -4px;
     }
 
     .cake-tier.mid-tier {
-      width: 176px;
-      height: 60px;
+      width: 168px;
+      height: 56px;
       z-index: 3;
       margin-bottom: -4px;
     }
 
     .cake-tier.bot-tier {
-      width: 238px;
-      height: 68px;
+      width: 224px;
+      height: 64px;
       z-index: 2;
     }
 
-    /* Pink Dripping Frosting */
     .frosting {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 22px;
+      height: 20px;
       background: linear-gradient(180deg, #ff7aa2, #ff4d80);
       border-radius: 16px 16px 10px 10px;
     }
@@ -591,19 +588,19 @@
     .frosting::after {
       content: "";
       position: absolute;
-      top: 14px;
+      top: 13px;
       left: 8px;
       right: 8px;
-      height: 18px;
+      height: 16px;
       background:
-        radial-gradient(circle at 12% 0, #ff4d80 9px, transparent 10px),
-        radial-gradient(circle at 34% 0, #ff4d80 12px, transparent 13px),
-        radial-gradient(circle at 58% 0, #ff4d80 10px, transparent 11px),
-        radial-gradient(circle at 82% 0, #ff4d80 12px, transparent 13px);
+        radial-gradient(circle at 12% 0, #ff4d80 8px, transparent 9px),
+        radial-gradient(circle at 34% 0, #ff4d80 11px, transparent 12px),
+        radial-gradient(circle at 58% 0, #ff4d80 9px, transparent 10px),
+        radial-gradient(circle at 82% 0, #ff4d80 11px, transparent 12px);
     }
 
     .cake-plate {
-      width: 280px;
+      width: min(82vw, 265px);
       height: 14px;
       background: linear-gradient(180deg, #f8edeb, #d8c3c8);
       border-radius: 999px;
@@ -613,22 +610,23 @@
     }
 
     .cake-prompt {
-      font-size: 0.98rem;
-      color: rgba(255, 240, 245, 0.84);
+      font-size: 0.94rem;
+      color: rgba(255, 240, 245, 0.86);
       margin-top: 8px;
+      padding: 0 12px;
       min-height: 28px;
       animation: hintFade 1.8s ease-in-out infinite;
     }
 
     .wish-sent-btn {
       display: none;
-      margin-top: 18px;
-      padding: 13px 32px;
+      margin-top: 16px;
+      padding: 13px 30px;
       border-radius: 50px;
       background: linear-gradient(135deg, #ff6b95, #e83e70);
       color: #fff;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       box-shadow: 0 10px 26px rgba(232, 62, 112, 0.45);
     }
 
@@ -638,7 +636,7 @@
     }
 
     /* =========================================================
-       PAGE 2 (3/9): POP THE BALLOONS (VIDEO 0:12 - 0:14)
+       PAGE 2 (03/09): POP THE BALLOONS
        ========================================================= */
     #page2 {
       background: radial-gradient(circle at 50% 25%, #281721 0%, #170d13 65%, #0f080c 100%);
@@ -646,26 +644,26 @@
     }
 
     .balloon-sub {
-      color: rgba(255, 235, 242, 0.74);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
+      color: rgba(255, 235, 242, 0.76);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
     }
 
     .balloons-row {
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: clamp(10px, 3vw, 22px);
-      min-height: 130px;
-      margin: 6px auto 20px;
+      gap: clamp(8px, 2.8vw, 20px);
+      min-height: 118px;
+      margin: 4px auto 18px;
       position: relative;
       z-index: 3;
     }
 
     .balloon-item {
       position: relative;
-      width: 56px;
-      height: 70px;
+      width: clamp(44px, 13vw, 56px);
+      height: clamp(56px, 16vw, 70px);
       border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
       cursor: pointer;
       display: flex;
@@ -673,8 +671,8 @@
       justify-content: center;
       font-weight: 700;
       font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.9);
-      box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.22), inset 6px 8px 14px rgba(255, 255, 255, 0.35), 0 12px 24px rgba(0, 0, 0, 0.35);
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.22), inset 6px 8px 14px rgba(255, 255, 255, 0.35), 0 10px 20px rgba(0, 0, 0, 0.35);
       animation: balloonBob 2.8s ease-in-out infinite;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
     }
@@ -685,23 +683,19 @@
       bottom: -6px;
       left: 50%;
       transform: translateX(-50%);
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 8px solid currentColor;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid currentColor;
     }
 
     .balloon-item::after {
       content: "";
       position: absolute;
-      bottom: -36px;
+      bottom: -30px;
       left: 50%;
       width: 1.5px;
-      height: 30px;
+      height: 24px;
       background: rgba(255, 255, 255, 0.38);
-    }
-
-    .balloon-item:hover:not(.popped) {
-      transform: scale(1.12) translateY(-6px);
     }
 
     .balloon-item.popped {
@@ -718,22 +712,22 @@
 
     @keyframes balloonBob {
       0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-10px) rotate(2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
     }
 
     .reasons-list {
-      width: min(94%, 560px);
+      width: min(96%, 540px);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       margin: 0 auto;
     }
 
     .reason-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 143, 163, 0.28);
-      border-radius: 16px;
-      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 143, 163, 0.3);
+      border-radius: 15px;
+      padding: 12px 16px;
       text-align: left;
       backdrop-filter: blur(8px);
       display: none;
@@ -756,26 +750,26 @@
     }
 
     .reason-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 1.5px;
       color: #ff8fa3;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .reason-text {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       color: #fff5f8;
       line-height: 1.5;
     }
 
     .reasons-footer {
       display: none;
-      margin-top: 20px;
+      margin-top: 18px;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .reasons-footer.show {
@@ -785,93 +779,90 @@
 
     .reasons-note {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       color: #ffccd5;
     }
 
     /* =========================================================
-       PAGE 3 (4/9): WELCOME PHOTO
+       PAGE 3 (04/09): WELCOME PHOTO
        ========================================================= */
     .welcome-content {
-      max-width: 800px;
-    }
-
-    .welcome-content .photo {
-      height: min(55vh, 390px);
+      width: 100%;
+      max-width: 760px;
     }
 
     /* =========================================================
-       PAGE 4 (5/9): LOVE LETTER
+       PAGE 4 (05/09): LOVE LETTER
        ========================================================= */
     .letter-card {
-      max-width: 700px;
+      max-width: 680px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(10px);
-      padding: 36px 26px;
-      border-radius: 26px;
+      padding: clamp(22px, 5vw, 36px) clamp(18px, 4.5vw, 28px);
+      border-radius: 24px;
       box-shadow: var(--shadow);
-      line-height: 2;
-      margin: 18px auto;
+      line-height: 1.9;
+      font-size: clamp(0.92rem, 3.6vw, 1rem);
+      margin: 14px auto;
       text-align: left;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
     .letter-card h2 {
       font-family: 'Great Vibes', cursive;
       color: var(--dark-pink);
-      font-size: 3rem;
+      font-size: clamp(2.2rem, 8vw, 3rem);
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .letter-card p {
-      margin: 12px 0;
+      margin: 11px 0;
     }
 
     /* =========================================================
-       PAGE 5 (6/9): MEMORIES GALLERY
+       PAGE 5 (06/09): MEMORIES GALLERY
        ========================================================= */
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      width: min(95%, 850px);
-      margin: 18px auto;
+      gap: 12px;
+      width: min(96%, 840px);
+      margin: 14px auto;
     }
 
     .gallery img {
       width: 100%;
-      height: 230px;
+      height: 220px;
       object-fit: cover;
-      border-radius: 18px;
-      border: 5px solid #fff;
-      box-shadow: 0 8px 22px rgba(150, 60, 100, 0.16);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      border-radius: 16px;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(150, 60, 100, 0.16);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .gallery img:hover {
-      transform: translateY(-5px) scale(1.03);
-      box-shadow: 0 14px 28px rgba(150, 60, 100, 0.24);
+      transform: scale(1.03);
     }
 
     /* =========================================================
-       PAGE 6 (7/9): SUSPENSE
+       PAGE 6 (07/09): SUSPENSE
        ========================================================= */
     .suspense-card {
-      max-width: 650px;
+      max-width: 620px;
       width: 100%;
       background: var(--glass);
       backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 40px 25px;
+      border-radius: 26px;
+      padding: clamp(28px, 6vw, 40px) 20px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
     .big-heart {
-      font-size: 5rem;
-      margin: 12px auto 16px;
+      font-size: clamp(3.8rem, 14vw, 5rem);
+      margin: 8px auto 14px;
       display: inline-block;
       animation: heartbeat 1.25s ease-in-out infinite;
       filter: drop-shadow(0 8px 18px rgba(232, 62, 112, 0.25));
@@ -885,127 +876,127 @@
     }
 
     /* =========================================================
-       PAGE 7 (8/9): SEVEN LIFETIMES QUESTION
+       PAGE 7 (08/09): SEVEN LIFETIMES QUESTION
        ========================================================= */
     .question-card {
-      max-width: 650px;
+      max-width: 620px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 36px 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      padding: clamp(24px, 5vw, 36px) 18px;
       box-shadow: var(--shadow);
       border: 1px solid rgba(255, 255, 255, 0.95);
+      position: relative;
     }
 
     .question-card .photo {
-      width: min(70vw, 260px);
-      height: 260px;
+      width: min(62vw, 240px);
+      height: min(62vw, 240px);
+    }
+
+    .question-prompt {
+      color: #e83e70;
+      font-size: clamp(1.2rem, 4.6vw, 1.5rem);
+      line-height: 1.55;
+      padding: 0 6px;
     }
 
     .answer-buttons {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 22px;
+      margin-top: 20px;
       min-height: 54px;
     }
 
     .yes-btn {
-      padding: 13px 36px;
+      padding: 13px 34px;
       background: linear-gradient(135deg, #2ecc71, #218838);
       color: #fff;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       box-shadow: 0 8px 20px rgba(40, 167, 69, 0.28);
+      position: relative;
+      z-index: 5;
     }
 
     .yes-btn:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 12px 26px rgba(40, 167, 69, 0.38);
+      transform: translateY(-2px) scale(1.04);
     }
 
     .no-btn {
-      padding: 13px 36px;
+      padding: 13px 34px;
       background: linear-gradient(135deg, #ff6b95, #e83e70);
       color: #fff;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 1.1rem;
-      box-shadow: 0 8px 18px rgba(232, 62, 112, 0.24);
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(232, 62, 112, 0.28);
       transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      white-space: nowrap;
     }
 
     /* =========================================================
-       PAGE 8 (9/9): FINAL HUSBAND SUBSCRIPTION
+       PAGE 8 (09/09): FINAL HUSBAND SUBSCRIPTION
        ========================================================= */
     .final-card {
-      max-width: 700px;
+      max-width: 680px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
-      padding: 36px 26px;
-      border-radius: 30px;
+      padding: clamp(26px, 5.5vw, 36px) clamp(16px, 4.5vw, 26px);
+      border-radius: 28px;
       box-shadow: var(--shadow);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
     }
 
     .final-card .main-title {
-      font-size: clamp(3rem, 9vw, 5rem);
+      font-size: clamp(2.6rem, 9.5vw, 4.8rem);
     }
 
     .subscription {
       background: linear-gradient(135deg, #fff0f5, #fce4ec);
-      padding: 24px;
-      border-radius: 22px;
-      margin: 22px auto;
-      line-height: 2;
-      border: 1px dashed #ff8eae;
-      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.6);
+      padding: clamp(16px, 4vw, 24px);
+      border-radius: 20px;
+      margin: 18px auto;
+      line-height: 1.85;
+      font-size: clamp(0.88rem, 3.5vw, 0.98rem);
+      border: 1.5px dashed #ff8eae;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.65);
+      text-align: left;
     }
 
     .subscription h2 {
       color: var(--dark-pink);
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
+      font-size: clamp(1.1rem, 4.4vw, 1.4rem);
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .subscription p {
+      margin: 4px 0;
     }
 
     .signature {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.7rem;
+      font-size: clamp(2.2rem, 8vw, 2.7rem);
       color: var(--dark-pink);
-      margin-top: 20px;
+      margin-top: 18px;
       line-height: 1.25;
     }
 
     @media (max-width: 650px) {
-      .page {
-        padding: 58px 14px 32px;
-      }
-
       .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 9px;
       }
 
       .gallery img {
-        height: 175px;
-      }
-
-      .photo {
-        height: 290px;
-      }
-
-      .letter-card {
-        padding: 25px 18px;
-      }
-
-      .balloon-item {
-        width: 48px;
-        height: 62px;
+        height: 165px;
       }
     }
   </style>
@@ -1095,7 +1086,7 @@
   </section>
 
   <!-- =========================================================
-       PAGE 1 (02/09): CAKE FIRST. OBVIOUSLY. (REFERENCE PAGE 2)
+       PAGE 1 (02/09): CAKE FIRST. OBVIOUSLY.
        ========================================================= -->
   <section class="page dark-page" id="page1" onclick="advanceCake()">
     <div class="page-number">02 / 09</div>
@@ -1134,7 +1125,7 @@
   </section>
 
   <!-- =========================================================
-       PAGE 2 (03/09): POP THE BALLOONS (REFERENCE PAGE 3)
+       PAGE 2 (03/09): POP THE BALLOONS
        ========================================================= -->
   <section class="page dark-page" id="page2">
     <div class="page-number">03 / 09</div>
@@ -1200,7 +1191,7 @@
 
       <img src="./image/image1.JPG" class="photo" alt="Our beautiful memory" />
 
-      <h2 class="script" style="font-size: 2.5rem; color: #e83e70;">
+      <h2 class="script" style="font-size: clamp(2rem, 7vw, 2.5rem); color: #e83e70;">
         You make my world beautiful!
       </h2>
 
@@ -1298,7 +1289,7 @@
         You thought the surprise was over? Not so fast, Thangam! 😍
       </p>
 
-      <p style="font-size: 1.1rem; line-height: 1.8;">
+      <p style="font-size: clamp(0.98rem, 3.8vw, 1.1rem); line-height: 1.8;">
         I have one very important question to ask you.
         Think carefully before you answer! ❤️
       </p>
@@ -1315,29 +1306,29 @@
   <section class="page" id="page7">
     <div class="page-number">08 / 09</div>
 
-    <div class="question-card">
+    <div class="question-card" id="questionCard">
       <h1 class="main-title">One Question...</h1>
 
       <img src="./image/image3.jpeg" class="photo" alt="Our memory" />
 
-      <h2 style="color: #e83e70; font-size: 1.5rem; line-height: 1.6;">
+      <h2 class="question-prompt">
         Will you choose me again for the next 7 lifetimes? ❤️
       </h2>
 
-      <p class="subtitle" style="margin-top: 12px;">
+      <p class="subtitle" style="margin-top: 10px;">
         Don't even think about saying NO! 😜
       </p>
 
-      <div class="answer-buttons">
-        <button class="yes-btn" onclick="sayYes()">
+      <div class="answer-buttons" id="answerButtons">
+        <button class="yes-btn" id="yesBtn" onclick="sayYes()">
           YES! ❤️
         </button>
 
         <button
           class="no-btn"
           id="noBtn"
-          onpointerenter="runAway()"
-          onclick="runAway()"
+          onpointerenter="runAway(event)"
+          onclick="runAway(event)"
         >
           NO 😏
         </button>
@@ -1354,7 +1345,7 @@
     <div class="final-card">
       <h1 class="main-title">YAYYYYY! 🥰</h1>
 
-      <h2 style="color: #e83e70; font-size: 1.5rem;">
+      <h2 style="color: #e83e70; font-size: clamp(1.25rem, 4.8vw, 1.5rem);">
         I knew you would say YES!
       </h2>
 
@@ -1376,11 +1367,11 @@
         <p><strong>Customer Support:</strong> Your Husband, 24/7</p>
       </div>
 
-      <h2 style="color: #e83e70;">
+      <h2 style="color: #e83e70; font-size: clamp(1.2rem, 4.6vw, 1.45rem);">
         I Love You More Than Words Can Say! ❤️
       </h2>
 
-      <p style="line-height: 1.85; margin-top: 15px;">
+      <p style="line-height: 1.85; margin-top: 12px; font-size: clamp(0.92rem, 3.6vw, 1rem);">
         Happy Birthday once again, my love.
         Thank you for being my today, tomorrow and forever.
         No matter how many lifetimes we get,
@@ -1439,7 +1430,7 @@
     let pullDistance = 0;
     let arrowFired = false;
     const MAX_PULL = 72;
-    const TRIGGER_PULL = 32;
+    const TRIGGER_PULL = 30;
 
     function updateBowVisuals(pull) {
       const clamped = Math.max(0, Math.min(MAX_PULL, pull));
@@ -1592,7 +1583,27 @@
     /* =========================================================
        NAVIGATION
        ========================================================= */
+    function resetNoButton() {
+      const noButton = document.getElementById('noBtn');
+      const answerButtons = document.getElementById('answerButtons');
+      if (answerButtons && noButton && noButton.parentElement !== answerButtons) {
+        answerButtons.appendChild(noButton);
+      }
+      noButton.style.position = '';
+      noButton.style.left = '';
+      noButton.style.top = '';
+      noButton.style.zIndex = '';
+      noButton.style.transform = '';
+      noButton.style.margin = '';
+      noButton.style.display = '';
+    }
+
     function nextPage(pageNumber) {
+      // Hide floating NO button whenever leaving page 7
+      if (pageNumber !== 7) {
+        resetNoButton();
+      }
+
       document.querySelectorAll('.page').forEach((page) => {
         page.classList.remove('active');
       });
@@ -1613,39 +1624,86 @@
     }
 
     /* =========================================================
-       NO BUTTON RUNS AWAY
+       NO BUTTON RUNS AWAY (STRICTLY INSIDE SAFE SCREEN BOUNDS)
        ========================================================= */
-    function runAway() {
+    function runAway(e) {
+      if (e) e.preventDefault();
+
       const button = document.getElementById('noBtn');
-      const pad = 20;
-      const btnW = button.offsetWidth || 110;
-      const btnH = button.offsetHeight || 48;
+      const yesBtn = document.getElementById('yesBtn');
+      const card = document.getElementById('questionCard');
 
-      const maxX = Math.max(pad, window.innerWidth - btnW - pad);
-      const maxY = Math.max(pad, window.innerHeight - btnH - pad);
-
-      let x = pad + Math.random() * (maxX - pad);
-      let y = pad + Math.random() * (maxY - pad);
-
-      if (x > window.innerWidth - 150 && y < 80) {
-        y = Math.min(maxY, 100);
+      // Move directly under document.body so parent transforms/filters never offset fixed positioning
+      if (button.parentElement !== document.body) {
+        document.body.appendChild(button);
       }
 
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const btnW = button.offsetWidth || 108;
+      const btnH = button.offsetHeight || 48;
+      const margin = 16;
+
+      // Prefer staying within the question card's horizontal & vertical span so it never feels lost
+      const cardRect = card ? card.getBoundingClientRect() : { left: margin, right: vw - margin, top: 80, bottom: vh - 80 };
+      const yesRect = yesBtn ? yesBtn.getBoundingClientRect() : { left: 0, right: 0, top: 0, bottom: 0 };
+
+      const minX = Math.max(margin, cardRect.left + 12);
+      const maxX = Math.max(minX, Math.min(vw - btnW - margin, cardRect.right - btnW - 12));
+
+      const minY = Math.max(64, cardRect.top + 16);
+      const maxY = Math.max(minY, Math.min(vh - btnH - margin, cardRect.bottom - btnH - 16));
+
+      let x = minX;
+      let y = minY;
+
+      // Try up to 20 random spots inside the safe box that don't overlap the YES button
+      for (let i = 0; i < 20; i++) {
+        const candidateX = minX + Math.random() * Math.max(0, maxX - minX);
+        const candidateY = minY + Math.random() * Math.max(0, maxY - minY);
+
+        const overlapsYes =
+          candidateX < yesRect.right + 12 &&
+          candidateX + btnW > yesRect.left - 12 &&
+          candidateY < yesRect.bottom + 12 &&
+          candidateY + btnH > yesRect.top - 12;
+
+        if (!overlapsYes) {
+          x = candidateX;
+          y = candidateY;
+          break;
+        }
+      }
+
+      // Final hard clamp so it can NEVER exit the visible screen on any device
+      x = Math.min(Math.max(margin, x), vw - btnW - margin);
+      y = Math.min(Math.max(margin, y), vh - btnH - margin);
+
       button.style.position = 'fixed';
+      button.style.margin = '0';
       button.style.left = Math.round(x) + 'px';
       button.style.top = Math.round(y) + 'px';
       button.style.zIndex = '999';
-      button.style.transform = `rotate(${(Math.random() * 24 - 12).toFixed(1)}deg)`;
+      button.style.transform = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
     }
+
+    // Re-clamp NO button if the phone rotates or resizes
+    window.addEventListener('resize', () => {
+      const button = document.getElementById('noBtn');
+      if (button && button.style.position === 'fixed') {
+        runAway();
+      }
+    });
 
     /* =========================================================
        YES BUTTON & CONFETTI
        ========================================================= */
     function sayYes() {
+      resetNoButton();
       celebrate();
       setTimeout(() => {
         nextPage(8);
-      }, 950);
+      }, 900);
     }
 
     function celebrate() {
@@ -1695,8 +1753,8 @@
 
       heart.className = 'heart';
       heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-      heart.style.left = Math.random() * 96 + 'vw';
-      heart.style.fontSize = (13 + Math.random() * 18) + 'px';
+      heart.style.left = Math.random() * 94 + 'vw';
+      heart.style.fontSize = (13 + Math.random() * 16) + 'px';
       heart.style.animationDuration = duration + 's';
 
       document.body.appendChild(heart);
@@ -1706,13 +1764,12 @@
       }, duration * 1000 + 200);
     }
 
-    setInterval(createHeart, 650);
+    setInterval(createHeart, 700);
 
     /* =========================================================
        RESTART THE STORY
        ========================================================= */
     function restartStory() {
-      // Reset Cupid intro
       arrowFired = false;
       isDragging = false;
       pullDistance = 0;
@@ -1722,7 +1779,6 @@
       yayOverlay.classList.remove('show');
       bowHint.textContent = 'Pull back the arrow to begin 🏹';
 
-      // Reset Cake page
       cakeStep = 0;
       ['tier1', 'tier2', 'tier3', 'cakeCandle'].forEach((id) => {
         document.getElementById(id).classList.remove('visible');
@@ -1732,20 +1788,12 @@
       document.getElementById('wishSentBtn').classList.remove('show');
       document.getElementById('cakePrompt').textContent = 'Tap anywhere to stack your birthday cake ✨';
 
-      // Reset Balloons page
       poppedCount = 0;
       document.querySelectorAll('.balloon-item').forEach((b) => b.classList.remove('popped'));
       document.querySelectorAll('.reason-card').forEach((r) => r.classList.remove('revealed'));
       document.getElementById('reasonsFooter').classList.remove('show');
 
-      // Reset NO button
-      const noButton = document.getElementById('noBtn');
-      noButton.style.position = '';
-      noButton.style.left = '';
-      noButton.style.top = '';
-      noButton.style.zIndex = '';
-      noButton.style.transform = '';
-
+      resetNoButton();
       nextPage(0);
     }
   </script>
